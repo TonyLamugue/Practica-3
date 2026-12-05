@@ -1,0 +1,42 @@
+﻿@model IEnumerable<Practica_3.EF.Principal>
+@{
+    ViewBag.Title = "Consulta";
+}
+
+<h2 class="text-center mb-4">Consulta</h2>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Código Compra</th>
+                <th>Descripción</th>
+                <th class="text-end">Precio</th>
+                <th class="text-end">Saldo</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="5" class="text-center text-muted">No hay compras registradas.</td>
+                </tr>
+            }
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id_Compra</td>
+                    <td>@item.Descripcion</td>
+                    <td class="text-end">@item.Precio.ToString("N2")</td>
+                    <td class="text-end">@item.Saldo.ToString("N2")</td>
+                    <td>
+                        <span class="badge @(item.Estado == Practica_3.Models.EstadosCompra.Pendiente ? "bg-warning text-dark" : "bg-success")">
+                            @item.Estado
+                        </span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
