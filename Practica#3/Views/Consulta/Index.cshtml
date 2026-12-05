@@ -31,7 +31,7 @@
                     <td class="text-end">@item.Precio.ToString("N2")</td>
                     <td class="text-end">@item.Saldo.ToString("N2")</td>
                     <td>
-                        <span class="badge @(item.Estado == "Pendiente" ? "bg-warning text-dark" : "bg-success")">
+                        <span class="badge @(item.Estado == Practica_3.Models.EstadosCompra.Pendiente ? "bg-warning text-dark" : "bg-success")">
                             @item.Estado
                         </span>
                     </td>
