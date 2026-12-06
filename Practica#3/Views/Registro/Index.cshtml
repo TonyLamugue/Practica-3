@@ -1,0 +1,74 @@
+﻿@using System
+@using System.Collections.Generic
+@using System.Linq
+@using System.Web.Mvc
+@using Practica_3.EF
+@using Practica_3.Models
+
+@{
+    ViewBag.Title = "Registro";
+
+    // El controlador debe enviar las compras en ViewBag.ComprasPendientes.
+    // La vista muestra únicamente las que tienen estado Pendiente.
+    var comprasRecibidas = ViewBag.ComprasPendientes as IEnumerable<Principal>
+                           ?? Enumerable.Empty<Principal>();
+
+    var opcionesCompra = comprasRecibidas
+        .Where(compra => compra.Estado == EstadosCompra.Pendiente)
+        .OrderBy(compra => compra.Id_Compra)
+        .Select(compra => new SelectListItem
+        {
+            Value = compra.Id_Compra.ToString(),
+            Text = compra.Descripcion + " (Código " + compra.Id_Compra + ")"
+        })
+        .ToList();
+}
+
+<h2 class="text-center mb-4">Registro</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card card-app">
+            <div class="card-body p-4">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                @using (Html.BeginForm("Abonar", "Registro", FormMethod.Post, new { id = "formAbono" }))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        <label for="Id_Compra" class="form-label fw-semibold">Compra</label>
+                        @Html.DropDownList(
+                            "Id_Compra",
+                            opcionesCompra,
+                            "Seleccione una compra",
+                            new { @class = "form-select", required = "required", id = "Id_Compra" }
+                        )
+                        @Html.ValidationMessage("Id_Compra", "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="SaldoAnterior" class="form-label fw-semibold">Saldo Anterior</label>
+                        <input type="text" class="form-control" id="SaldoAnterior"
+                               name="SaldoAnterior" readonly="readonly" />
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="Abono" class="form-label fw-semibold">Abono</label>
+                        <input type="number" class="form-control" id="Abono"
+                               name="Abono" min="0.01" step="0.01"
+                               required="required" />
+                        @Html.ValidationMessage("Abono", "", new { @class = "text-danger" })
+                    </div>
+
+                    <button type="submit" class="btn btn-app w-100">Abonar</button>
+                }
+
+                @if (!opcionesCompra.Any())
+                {
+                    <p class="text-muted small mt-3 mb-0">No hay compras pendientes disponibles.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
