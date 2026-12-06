@@ -72,3 +72,37 @@
         </div>
     </div>
 </div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('#Id_Compra').on('change', function () {
+                var idCompra = $(this).val();
+
+                if (idCompra) {
+                    // Llamada Ajax a la acción ObtenerSaldo del RegistroController
+                    $.ajax({
+                        url: '@Url.Action("ObtenerSaldo", "Registro")',
+                        type: 'GET',
+                        data: { idCompra: idCompra },
+                        success: function (response) {
+                            if (response.success) {
+                                // Cargar el saldo en el campo de solo lectura
+                                $('#SaldoAnterior').val(response.saldo.toFixed(2));
+                            } else {
+                                alert('Error: ' + response.message);
+                                $('#SaldoAnterior').val('');
+                            }
+                        },
+                        error: function () {
+                            alert('Error al conectar con el servidor.');
+                            $('#SaldoAnterior').val('');
+                        }
+                    });
+                } else {
+                    $('#SaldoAnterior').val('');
+                }
+            });
+        });
+    </script>
+}
